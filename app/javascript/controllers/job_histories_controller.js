@@ -31,6 +31,13 @@ const stopJobHistoryListPoll = function () {
   }
 };
 
+/** ポーリング用 URL（clear=true を除く。毎回クリアすると条件破棄や全画面再読込の原因になる） */
+const jobHistoryListPollUrl = function () {
+  var url = new URL(window.location.href);
+  url.searchParams.delete("clear");
+  return url.pathname + url.search + url.hash;
+};
+
 /**
  * ポーリング用: フレーム HTML を取得し、行構成が同じならセル差分だけ反映する。
  * 全体差し替えを避けることで点滅を抑える。
@@ -46,9 +53,9 @@ const applyJobHistoryListHtml = function (html) {
     return;
   }
 
-  if (newFrame.dataset && typeof newFrame.dataset.hasProcessing !== "undefined") {
-    oldFrame.dataset.hasProcessing = newFrame.dataset.hasProcessing;
-  }
+  // 属性欠落時も false に倒し、error/done 後にポーリングが止まらないのを防ぐ
+  oldFrame.dataset.hasProcessing =
+    newFrame.dataset && newFrame.dataset.hasProcessing === "true" ? "true" : "false";
 
   var $oldRows = $(oldFrame).find("tbody tr[data-job-history-id]");
   var $newRows = $(newFrame).find("tbody tr[data-job-history-id]");
@@ -90,7 +97,7 @@ const applyJobHistoryListHtml = function (html) {
 };
 
 const fetchJobHistoryListFrame = function () {
-  return fetch(window.location.href, {
+  return fetch(jobHistoryListPollUrl(), {
     headers: {
       Accept: "text/html",
       "Turbo-Frame": JOB_HISTORY_SEARCH_RESULTS_FRAME_ID,

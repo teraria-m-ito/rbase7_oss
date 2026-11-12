@@ -1,7 +1,7 @@
 <% job_histories_list_has_in_progress =
      Array(@job_histories).any? { |rec| %w[wait processing].include?(rec.status.to_s) } %>
 <%= turbo_frame_tag "entry-turbo-job_history_search_results",
-                    data: { has_processing: job_histories_list_has_in_progress } do %>
+                    data: { has_processing: job_histories_list_has_in_progress ? "true" : "false" } do %>
 
   <div class="card">
   <div class="card-title"></div>

@@ -252,3 +252,25 @@ span.fileinput-button {
     margin-bottom: 4px;
   }
 }
+
+/* システム設定一覧: 長い設定値でテーブル幅が崩れないように折り返す */
+table.system-settings-search-results {
+  table-layout: fixed;
+  width: 100%;
+}
+
+table.system-settings-search-results th,
+table.system-settings-search-results td {
+  min-width: 0;
+  vertical-align: top;
+}
+
+table.system-settings-search-results td.system-settings-setting-value {
+  word-break: break-word;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+table.system-settings-search-results td.system-settings-actions {
+  white-space: nowrap;
+}

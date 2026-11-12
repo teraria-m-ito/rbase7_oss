@@ -1,6 +1,6 @@
 <%= page_entries_info @system_settings %>
 
-<table class="table table-hover table-striped table-sm">
+<table class="table table-hover table-striped table-sm system-settings-search-results">
 <% unless @system_settings.empty? %>
   <thead class="thead-dark">
     <tr>
@@ -18,17 +18,17 @@
         <td><%= system_setting.setting_category_div_name %></td>
         <td><%= link_to system_setting.setting_div_name, admin_system_setting_path(system_setting) %></td>
         <% if system_setting.input_type == :file %>
-          <td>
+          <td class="system-settings-setting-value">
             <% system_setting.system_setting_attachments.each do |system_setting_attachment| %>
               <%= image_tag system_setting_attachment.document.to_s, class: "system-setting-icon", style: "max-height: 64px;" %>
             <% end %>
           </td>
         <% elsif system_setting.input_type == :boolean %>
-          <td><%= system_setting.setting_value == "1" ? "true" : "false" %></td>
+          <td class="system-settings-setting-value"><%= system_setting.setting_value == "1" ? "true" : "false" %></td>
         <% else %>
-          <td><%= truncated_setting_value(system_setting.setting_value) %></td>
+          <td class="system-settings-setting-value"><%= truncated_setting_value(system_setting.setting_value) %></td>
         <% end %>
-        <td>
+        <td class="system-settings-actions">
           <%= link_to t(:"views.system_settings.index.table_system_settings.button_edit"), edit_admin_system_setting_path(system_setting), class: "btn btn-primary btn-sm" %>
           <%= link_to t(:"views.system_settings.index.table_system_settings.button_destroy"), admin_system_setting_path(system_setting), data: { turbo_method: :delete, turbo_confirm: t(:"views.common.destroy_confirm_message") }, class: "btn btn-danger btn-sm" %>
         </td>
