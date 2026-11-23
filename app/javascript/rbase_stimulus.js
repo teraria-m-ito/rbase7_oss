@@ -361,6 +361,8 @@ export class RbaseController extends Controller {
   
   index() {
     console.log("index()");
+    // table_sort の .sort_button クリック時に .loading_image を出す（各一覧共通）
+    Rbase.showLoading();
   }
   
   new() {

@@ -353,6 +353,9 @@ en:
         field_type: "Type"
         required: "Required"
         field_size: "Size"
+        search_cond: "Show in search conditions"
+        display_result_list: "Show in search results"
+        display_detail: "Show on detail screen"
         comment: "Comment"
         site_ids: "Sites"
       mail_template:

@@ -357,6 +357,7 @@ ja:
         field_size: "サイズ"
         search_cond: "検索条件表示"
         display_result_list: "検索結果表示"
+        display_detail: "詳細画面表示"
         comment: "コメント"
         site_ids: "サイト"
       mail_template:
