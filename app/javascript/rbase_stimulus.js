@@ -240,9 +240,11 @@ export class RbaseController extends Controller {
       }
     });
 
+    // 名前空間付きで付け替える。素の off("turbo:frame-load") は他コントローラの
+    // 委任ハンドラ（グループ追加ダイアログの select2 初期化など）まで消してしまう。
     console.log("[RbaseController]add turbo:frame-load");
-    $(document).off("turbo:frame-load");
-    $(document).on("turbo:frame-load", function(event) {
+    $(document).off("turbo:frame-load.rbaseTreeview");
+    $(document).on("turbo:frame-load.rbaseTreeview", function(event) {
       console.log("!!!!!!!!!!!!!!!!turbo:frame-load");
       $(document).trigger("turbo:before-stream-render");
       reinitJqueryTreeview();

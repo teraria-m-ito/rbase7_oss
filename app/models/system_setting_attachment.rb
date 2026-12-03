@@ -29,15 +29,14 @@ class SystemSettingAttachment < ApplicationRecord
   end
 
   def save_attachment(uuid)
-    if  self.new_record?
-      attachment_document = self.document
-      unless attachment_document.nil? && attachment_document.size != 0
-        self.token = uuid
-        self.filename = attachment_document.filename
-        self.file_size = attachment_document.size
+    return unless new_record?
 
-        self.save!
-      end
-    end
+    attachment_document = document
+    return if attachment_document.blank? || attachment_document.size.to_i.zero?
+
+    self.token = uuid
+    self.filename = attachment_document.filename
+    self.file_size = attachment_document.size
+    save!
   end
 end

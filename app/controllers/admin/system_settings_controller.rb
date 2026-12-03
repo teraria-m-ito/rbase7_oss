@@ -222,7 +222,8 @@ module Admin
     end
     
     def set_unique_key
-      @uuid = SystemSetting.set_unique_key
+      # ファイルアップロード中にカテゴリ／項目切替しても token が変わらないように維持する
+      @uuid = params.dig(:system_setting, :uuid).presence || SystemSetting.set_unique_key
     end
   end
 end

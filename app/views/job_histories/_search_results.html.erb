@@ -1,5 +1,6 @@
-<% job_histories_list_has_in_progress =
-     Array(@job_histories).any? { |rec| %w[wait processing].include?(rec.status.to_s) } %>
+<% job_histories_list_auto_refresh_statuses = ::JobManage.list_auto_refresh_statuses.map(&:to_s)
+   job_histories_list_has_in_progress =
+     Array(@job_histories).any? { |rec| job_histories_list_auto_refresh_statuses.include?(rec.status.to_s) } %>
 <%= turbo_frame_tag "entry-turbo-job_history_search_results",
                     data: { has_processing: job_histories_list_has_in_progress ? "true" : "false" } do %>
 

@@ -406,7 +406,8 @@ SimpleForm.setup do |config|
     b.optional :readonly
     b.use :label, class: "control-label", error_class: "has-error"
     b.use :input, class: "form-control", error_class: "has-error"
-    b.use :error, wrap_with: { tag: "p", class: "text-danger small help-block" }
+    # optional … error: true のときだけ wrapper 側（form-inline では横）に出す。通常は StringInput 側の下表示のみ。
+    b.optional :error, wrap_with: { tag: "p", class: "text-danger small help-block" }
   end
 
   config.boolean_style = :inline

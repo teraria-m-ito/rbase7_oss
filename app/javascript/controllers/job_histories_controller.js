@@ -15,7 +15,7 @@ const jobHistorySearchResultsFrame = function () {
   return document.getElementById(JOB_HISTORY_SEARCH_RESULTS_FRAME_ID);
 };
 
-/** 表示中の一覧に処理待ち（wait）または処理中（processing）の行があるか */
+/** 表示中の一覧に登録済（registered）／処理待ち（wait）／処理中（processing）／スキップ（skip）の行があるか */
 const jobHistoryListHasProcessing = function () {
   var frame = jobHistorySearchResultsFrame();
   if (!frame || !frame.dataset) {
@@ -111,7 +111,7 @@ const fetchJobHistoryListFrame = function () {
   });
 };
 
-/** 処理待ち／処理中の行があるときだけ、検索結果を 5 秒周期で差分更新する */
+/** 登録済／処理待ち／処理中の行があるときだけ、検索結果を 5 秒周期で差分更新する */
 const startJobHistoryListPoll = function () {
   if (jobHistoryListPollTimer) {
     return;
@@ -179,7 +179,7 @@ export default class extends RbaseController {
       Rbase.saveWebStorageFormValue($(e.target).prop('id'), SEARCH_FORM_NAME);
     });
 
-    // 表示中に処理待ち／処理中の行があれば、検索結果だけ 5 秒周期で更新する
+    // 表示中に登録済／処理待ち／処理中の行があれば、検索結果だけ 5 秒周期で更新する
     bindJobHistoryListFrameLoad();
     refreshJobHistoryListPoll();
   }

@@ -43,6 +43,13 @@ class JobManage < ApplicationRecord
     job_manage
   end
 
+  ##
+  # ジョブ一覧などの自動更新（ポーリング）を続ける status。
+  # プラグイン（例: rbase_canvas_admin）で拡張する。
+  def self.list_auto_refresh_statuses
+    %w[registered wait processing]
+  end
+
   def start_wait_job(job)
     update!(
       active_job_id: job.job_id,

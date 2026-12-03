@@ -119,9 +119,9 @@ class SystemSetting < ApplicationRecord
       END_OF_HINT
     end
 
-    entry 'R026', :logo_path    , 'ロゴ画像のパス'    , required: true, category: :application_setting, input_type: :string, hint: <<-"END_OF_HINT" do
-      ※ ログ画像のパスを指定します。
-      logo.png
+    entry 'R026', :logo_path    , 'ロゴ画像'    , required: true, category: :application_setting, input_type: :file, hint: <<-"END_OF_HINT" do
+      ※ サイドバー等に表示するロゴ画像をアップロードします。
+      対応形式: jpg / jpeg / png / gif / tif
       END_OF_HINT
     end
 

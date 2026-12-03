@@ -417,9 +417,31 @@ module ApplicationHelper
   def layout_logo_path
     sid = layout_site_id
     if sid.present?
-      return ::SystemSetting.get_setting(:logo_path, sid).to_s.presence || "logo.png"
+      url = system_setting_attachment_url(:logo_path, sid)
+      return url if url.present?
+
+      # 旧設定（文字列パス）互換。ファイル未登録時はデフォルトロゴ
+      path = ::SystemSetting.get_setting(:logo_path, sid).to_s.presence
+      return path if path.present? && !File.absolute_path?(path.to_s)
+
+      return "logo.png"
     end
     layout_generic_setting(:generic_logo_path)
+  end
+
+  # input_type: :file のシステム設定から CarrierWave の公開 URL を返す
+  def system_setting_attachment_url(setting_div_key, site_id)
+    entry = ::SystemSetting.setting_div_entry_by_key(setting_div_key)
+    return nil if entry.null? || site_id.blank?
+
+    setting = ::SystemSetting.joins(:system_setting_sites)
+      .includes(:system_setting_attachments)
+      .where(system_setting_sites: { site_id: site_id }, setting_div: entry.id)
+      .first
+    attachment = setting&.system_setting_attachments&.first
+    return nil if attachment.blank? || attachment.document.blank?
+
+    attachment.document.url
   end
 
   def layout_footer_copyright

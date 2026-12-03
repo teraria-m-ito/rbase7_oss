@@ -1,3 +1,12 @@
+require("blueimp-file-upload/js/jquery.iframe-transport.js")
+require("blueimp-file-upload/js/jquery.fileupload.js")
+require("blueimp-file-upload/js/jquery.fileupload-process.js")
+require("blueimp-file-upload/js/jquery.fileupload-image.js")
+require("blueimp-file-upload/js/jquery.fileupload-audio.js")
+require("blueimp-file-upload/js/jquery.fileupload-video.js")
+require("blueimp-file-upload/js/jquery.fileupload-validate.js")
+require("blueimp-file-upload/js/jquery.fileupload-ui.js")
+
 import * as Rbase from "../../rbase_common.js"
 import { RbaseController } from "../../rbase_stimulus.js"
 import { get, post, put, patch, destroy } from '@rails/request.js'
@@ -18,6 +27,10 @@ function formParamsWithoutSettingValue() {
 }
 
 function initFunc(self) {
+  if ($('#fileupload').length === 0) {
+    return;
+  }
+
   $('#fileupload').fileupload({
     downloadTemplateId: null,
     sequentialUploads: false,
@@ -92,6 +105,7 @@ export default class extends RbaseController {
       
       if (response.ok) {
         console.log("success");
+        setTimeout(function() { initFunc(self); }, 100);
       }
     });
 
@@ -107,6 +121,7 @@ export default class extends RbaseController {
       
       if (response.ok) {
         console.log("success");
+        setTimeout(function() { initFunc(self); }, 100);
       }
     });
     
@@ -136,6 +151,7 @@ export default class extends RbaseController {
       
       if (response.ok) {
         console.log("success");
+        setTimeout(function() { initFunc(self); }, 100);
       }
     });
 
@@ -151,6 +167,7 @@ export default class extends RbaseController {
       
       if (response.ok) {
         console.log("success");
+        setTimeout(function() { initFunc(self); }, 100);
       }
     });
     
