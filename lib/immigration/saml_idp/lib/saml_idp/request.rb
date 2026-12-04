@@ -133,10 +133,10 @@ module SamlIdp
 
     def service_provider
       return unless issuer.present?
-      # finder に登録されていない issuer は SP 無しとして扱い、valid? で拒否する
+      # finder が nil を返したときだけ拒否する。{} は ACS ホスト照合に委ねる
       @_service_provider ||= begin
         settings = service_provider_finder[issuer]
-        ServiceProvider.new(settings.merge(identifier: issuer)) if settings.present?
+        ServiceProvider.new(settings.merge(identifier: issuer)) unless settings.nil?
       end
     end
 

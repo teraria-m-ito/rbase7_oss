@@ -44,9 +44,13 @@ module SamlIdp
 
     def acceptable_response_hosts
       hosts = Array(self.response_hosts)
+      # finder で未指定のときは config.service_provider.response_hosts（ENV）を使う
+      if config.service_provider.respond_to?(:response_hosts)
+        hosts += Array(config.service_provider.response_hosts)
+      end
       hosts.push(metadata_url_host) if metadata_url_host
 
-      hosts
+      hosts.compact.uniq
     end
 
     def metadata_url_host

@@ -66,7 +66,6 @@ document.addEventListener("turbo:load", function () {
   Rbase.initDatetimePickers();
 });
 
-import Widget from "./widget_common.js"
 window.Widget = Widget;
 
 // for widgets

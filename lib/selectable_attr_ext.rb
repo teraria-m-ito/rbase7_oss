@@ -30,6 +30,15 @@ module SelectableAttr
       end
 
       def update_entries
+        # everytime はブロック内の定義エントリを残したまま、プラグイン分だけ都度付け直す
+        if @update_timing == :everytime
+          @base_entries ||= @entries.dup
+          @entries = @base_entries.dup
+          updated_entries = @model_for_update.to_s.constantize.send(@method_for_update, self)
+          @entries = updated_entries if updated_entries.is_a?(Array)
+          return
+        end
+
         unless @original_entries
           updated_entries = @model_for_update.to_s.constantize.send(@method_for_update, self)
           if updated_entries

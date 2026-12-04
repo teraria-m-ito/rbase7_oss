@@ -6,6 +6,7 @@ class ApplicationController < ActionController::Base
   # Accept-Language に基づき I18n ロケールを切り替える（日本語を優先しない場合は英語）
   around_action :with_locale_from_accept_language  if Rails.env.production?
 
+  before_action :set_request_filter
   before_action :check_flash
   before_action :restore_turbo_redirect_flash
   before_action :configure_permitted_parameters, if: :devise_controller?
@@ -53,8 +54,6 @@ class ApplicationController < ActionController::Base
   protect_from_forgery with: :exception, prepend: true
   
   include DeviseHelper
-  
-  before_action :set_request_filter
 
   before_action :keep_flash_if_turbo_frame_request
 

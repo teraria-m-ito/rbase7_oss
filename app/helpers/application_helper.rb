@@ -286,6 +286,9 @@ module ApplicationHelper
   end
 
   def display_require_mark
+    html = I18n.t("simple_form.required.html", default: "")
+    return html.html_safe if html.present?
+
     content_tag(:abbr, I18n.t("simple_form.required.mark"), title: I18n.t("simple_form.required.text"))
   end
 
